@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "requirements": {
+    "technical": {
+      "required": [
+        "python"
+      ],
+      "preferred": [
+        "aws"
+      ]
+    },
+    "softSkills": {
+      "required": [],
+      "preferred": []
+    },
+    "experience": {
+      "years": null,
+      "internship": true,
+      "project": false,
+      "domain": []
+    },
+    "education": {
+      "level": null
+    },
+    "keywords": {
+      "required": [
+        "Software",
+        "Development",
+        "Engineer",
+        "Intern",
+        "Required",
+        "Python"
+      ],
+      "preferred": [
+        "Amazon",
+        "Web",
+        "Services",
+        "APIs",
+        "Preferred",
+        "Responsibilities",
+        "Build"
+      ]
+    },
+    "responsibilities": [
+      "Build and maintain cloud-based applications."
+    ]
+  },
+  "company": "Amazon Web Services",
+  "role": "Software Development Engineer Intern",
+  "sourceUrl": null,
+  "parsedAt": "2026-08-27T07:41:48.942Z"
+}

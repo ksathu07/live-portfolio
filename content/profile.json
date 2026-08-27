@@ -107,6 +107,10 @@
         {
           "name": "HTML / CSS",
           "level": "intermediate"
+        },
+        {
+          "name": "Node.js",
+          "level": "intermediate"
         }
       ]
     },
@@ -115,6 +119,10 @@
       "items": [
         {
           "name": "React",
+          "level": "intermediate"
+        },
+        {
+          "name": "Express",
           "level": "intermediate"
         },
         {
@@ -142,19 +150,55 @@
           "level": "intermediate"
         },
         {
-          "name": "Flutter",
-          "level": "learning"
-        },
-        {
-          "name": "Dart",
-          "level": "learning"
-        },
-        {
-          "name": "Docker",
-          "level": "learning"
-        },
-        {
           "name": "Firebase",
+          "level": "learning"
+        },
+        {
+          "name": "Firebase Firestore",
+          "level": "learning"
+        },
+        {
+          "name": "PWA",
+          "level": "learning"
+        },
+{
+          "name": "Firebase",
+          "level": "learning"
+        },
+        {
+          "name": "Firebase Firestore",
+          "level": "learning"
+        },
+        {
+          "name": "PWA",
+          "level": "learning"
+        },
+        {
+          "name": "Streamlit",
+          "level": "learning"
+        },
+        {
+          "name": "FastAPI",
+          "level": "learning"
+        },
+        {
+          "name": "SQLAlchemy",
+          "level": "learning"
+        },
+        {
+          "name": "Playwright",
+          "level": "learning"
+        },
+        {
+          "name": "Redis",
+          "level": "learning"
+        },
+        {
+          "name": "NX",
+          "level": "learning"
+        },
+        {
+          "name": "OpenAPI",
           "level": "learning"
         }
       ]
@@ -172,6 +216,10 @@
         },
         {
           "name": "AI agents & workflows",
+          "level": "learning"
+        },
+        {
+          "name": "scikit-learn",
           "level": "learning"
         }
       ]
@@ -215,6 +263,14 @@
         {
           "name": "Communication",
           "level": null
+        },
+        {
+          "name": "Desktop tools",
+          "level": "learning"
+        },
+        {
+          "name": "API integration",
+          "level": "learning"
         }
       ]
     },

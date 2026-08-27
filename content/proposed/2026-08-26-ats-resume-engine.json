@@ -1,0 +1,51 @@
+{
+  "proposal": "ATS Resume Optimization Engine",
+  "date": "2026-08-26",
+  "summary": "Add a production-ready 'Create Tailored Resume' feature to the portfolio. Users paste a job description; the system analyzes it against the verified profile.json, extracts requirements, matches evidence, scores relevance, selects optimal projects/skills, generates an ATS-optimized one-page resume with adaptive summary and project bullets, shows an analysis report, and exports PDF/DOCX. All facts traceable to profile.json — zero fabrication.",
+  "architecture": {
+    "backendScripts": [
+      "scripts/resume/jd-parser.mjs — Extract structured requirements from job description (technical, soft skills, experience, education, keywords, required vs preferred)",
+      "scripts/resume/profile-matcher.mjs — Map each JD requirement to verified profile evidence (skills, projects, experience, certifications, achievements)",
+      "scripts/resume/relevance-scorer.mjs — Compute match scores per category + overall ATS relevance estimate; produce Strong/Partial/Missing lists",
+      "scripts/resume/project-selector.mjs — Rank projects by relevance to target role; select top N for one-page constraint",
+      "scripts/resume/skill-selector.mjs — Select skills by evidence hierarchy (explicit > project > experience > GitHub); no keyword stuffing",
+      "scripts/resume/content-generator.mjs — Generate adaptive summary, rewritten project bullets, structured resume sections",
+      "scripts/resume/ats-optimizer.mjs — Validate ATS compliance (headings, layout, keywords, no graphics/tables for essentials)",
+      "scripts/resume/resume-builder.mjs — Orchestrate full pipeline; output HTML + PDF (Edge headless) + DOCX; save version history"
+    ],
+    "frontend": [
+      "app/resume-builder/page.tsx — Multi-step wizard: Job Input → Analysis Dashboard → Resume Preview/Editor → Export",
+      "components/resume/JobInputForm.tsx — Company, role, JD paste, optional fields, resume type",
+      "components/resume/AnalysisDashboard.tsx — Match score, Strong/Partial/Missing, selected projects/skills with 'Why selected?' tooltips",
+      "components/resume/ResumePreview.tsx — Live ATS-friendly preview with edit mode (lock sections, regenerate bullets/summary)",
+      "components/resume/ExportActions.tsx — Download PDF, Download DOCX, Copy Text, Save Version",
+      "components/resume/ResumeHistory.tsx — List saved versions with company, role, date, match score; reopen/edit"
+    ],
+    "data": [
+      "content/resumes/ — Per-version JSON (job input, selections, generated content, match report)",
+      "content/jobs/ — Job description markdown files (existing pattern)"
+    ],
+    "integration": [
+      "Add '✨ Create Tailored Resume' button to Hero CTA group and Navbar",
+      "New route /resume-builder (client-side, uses profile.json from SSOT)",
+      "Reuse existing cv-build.mjs patterns for PDF generation (Edge headless)",
+      "Follow SSOT rule: all content from profile.json; user edits marked as 'user-added'",
+      "Validate with validate-profile.mjs after any profile changes"
+    ]
+  },
+  "safetyRules": [
+    "NEVER invent experience, certifications, projects, metrics, employers, technologies, responsibilities, achievements",
+    "NEVER add skills without verified evidence (explicit skill entry OR demonstrated in project/experience/GitHub)",
+    "NEVER keyword-stuff; only place keywords where evidence exists",
+    "If requirement has no verified evidence → show in 'Missing/Unverified' list; do not include in resume",
+    "Match score labeled 'AI-generated relevance estimate' — not guaranteed ATS pass",
+    "User manual additions clearly distinguished: 'Portfolio-verified' vs 'User-added'"
+  ],
+  "phasedDelivery": {
+    "phase1_core": "JD parser, matcher, scorer, project/skill selector, content generator, HTML resume, PDF export, basic wizard UI, Hero/Navbar entry point",
+    "phase2_polish": "DOCX export, resume editor (regenerate bullets/summary, lock sections), 'Why selected?' tooltips, ATS analysis report, resume history/versions",
+    "phase3_advanced": "Job URL scraping, cover letter generation, multi-page support when warranted, shareable resume links"
+  },
+  "estimatedEffort": "Phase 1: ~2-3 days; Phase 2: ~1-2 days; Phase 3: ~1 day",
+  "approval": "pending"
+}
