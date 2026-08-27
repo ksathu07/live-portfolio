@@ -1,8 +1,22 @@
 {
   "snapshot": "D:\\Projects\\Agents\\Live-portfolio\\content\\snapshots\\personal\\index.json",
-  "generatedAt": "2026-08-16T13:44:46.538Z",
+  "generatedAt": "2026-08-20T00:37:49.406Z",
   "personalDir": "D:\\Personal Info",
   "proof": {
+    "Course Certificates_chess_profile": {
+      "id": "Course Certificates_chess_profile",
+      "kind": "image",
+      "path": "Chess_Profile.png",
+      "source": "personal/Course Certificates",
+      "label": "Chess_Profile.png"
+    },
+    "myself_10th_proof_written_document": {
+      "id": "myself_10th_proof_written_document",
+      "kind": "image",
+      "path": "10th Proof Written Document.jpg",
+      "source": "personal/myself",
+      "label": "10th Proof Written Document.jpg"
+    },
     "myself_my_image_jpg": {
       "id": "myself_my_image_jpg",
       "kind": "image",
@@ -18,8 +32,8 @@
     "certifications": false
   },
   "stats": {
-    "proofCount": 1,
-    "mediaCount": 1,
+    "proofCount": 3,
+    "mediaCount": 3,
     "linkCount": 0,
     "certCount": 0,
     "videoCount": 0
