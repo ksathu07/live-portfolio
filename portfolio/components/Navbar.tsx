@@ -10,7 +10,7 @@ const baseLinks = [
   ["Achievements", "#achievements"],
   ["Timeline", "#experience"],
   ["Contact", "#contact"],
-  ["Resume", "#resume-builder"],
+  ["Resume", "/resume-builder"],
 ] as const;
 
 const links = videoPortfolio && videoPortfolio.items?.length > 0
@@ -22,6 +22,7 @@ const links = videoPortfolio && videoPortfolio.items?.length > 0
       ["Achievements", "#achievements"],
       ["Timeline", "#experience"],
       ["Contact", "#contact"],
+      ["Resume", "/resume-builder"],
     ] as const
   : baseLinks;
 

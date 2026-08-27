@@ -1,8 +1,7 @@
 "use client";
 
 import { profile, proof } from "@/lib/profile";
-import { motion, type Variants, useState } from "framer-motion";
-import ResumeBuilderPage from "@/app/resume-builder/page";
+import { motion, type Variants } from "framer-motion";
 
 const p = profile.profile;
 
@@ -62,9 +61,7 @@ export default function Hero() {
     { delay: 0.3, x: 60, y: 85, size: 3 },
     { delay: 1.8, x: 35, y: 45, size: 5 },
     { delay: 0.7, x: 85, y: 35, size: 4 },
-  ]
-
-  const [resumeBuilderOpen, setResumeBuilderOpen] = useState(false);
+  ];
 
   const initials = p.name
     .split(" ")
@@ -162,49 +159,11 @@ export default function Hero() {
                   <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
                 </a>
               )}
-              {/* New: Create Tailored Resume button */}
-              <a
-                href="#resume-builder"
-                className="status-pill group ml-4"
-                onClick={() => setResumeBuilderOpen(true)}
-              >
+              <a href="/resume-builder" className="status-pill group border-gold-400/40 bg-gold-500/10 text-gold-200 hover:bg-gold-500/20">
                 <span>✨ Create Tailored Resume</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-0.5">↗</span>
               </a>
             </motion.div>
-
-            {/* Resume builder modal */}
-            {setResumeBuilderOpen && (
-              <div
-                className="fixed inset-0 z-50 hidden items-center justify-center"
-                id="resume-builder-modal"
-              >
-                <div
-                  className="relative bg-white/95 rounded-2xl p-8 max-w-2xl w-full transform overflow-hidden transition-all duration-300"
-                >
-                  <button
-                    type="button"
-                    className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-900"
-                    onClick={() => setResumeBuilderOpen(false)}
-                  >
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                  </button>
-                  <ResumeBuilderPage />
-                </div>
-              </div>
-            )}
 
             {/* Facts row */}
             <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-8 text-sm text-zinc-400">
