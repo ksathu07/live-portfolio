@@ -23,79 +23,33 @@ export default function ResumeBuilderPage() {
   const [resumeContent, setResumeContent] = useState<any>(null);
   const [atsReport, setAtsReport] = useState<any>(null);
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const handleJobSubmit = async (data: typeof formData) => {
     setFormData(data);
+    setError(null);
+    setLoading(true);
     setStep("analysis");
     try {
-      setMatchAnalysis({
-        strongMatches: ["python", "internship experience"],
-        partialMatches: [],
-        missingMatches: ["aws", "distributed systems"],
-        overallScore: 68,
-        requirements: {
-          technical: { required: ["python"], preferred: ["aws"] },
-          softSkills: { required: [], preferred: [] },
-        },
+      const res = await fetch("/api/resume/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
-      setResumeContent({
-        success: true,
-        summary: [
-          "Sathursan Kamalanathan — B.Tech CSE (AI & ML) at SRM Ramapuram, building AI-powered, human-centered products.",
-          "Hands-on with Python, React/Next.js and real project delivery — from RoBERTa fake-news analyzer to IndiaFlow healthcare prototype.",
-          "Seeking to contribute truthful, verified engineering experience to a growth-oriented team.",
-        ],
-        skills: [
-          { name: "Python", level: "intermediate" },
-          { name: "JavaScript", level: "intermediate" },
-          { name: "React", level: "intermediate" },
-          { name: "TypeScript", level: "intermediate" },
-          { name: "Tailwind CSS", level: "intermediate" },
-        ],
-        projects: [
-          {
-            id: "fake-news-analyzer",
-            name: "AI Fake-News Credibility Analyzer",
-            tagline: "RoBERTa + lightweight ML credibility analyzer",
-            year: "2026",
-            tech: ["Python", "scikit-learn", "RoBERTa", "Streamlit"],
-            bullet: "Developed a RoBERTa fine-tuned classifier with TF-IDF fallback, clickbait and source-reputation scoring.",
-            highlights: [],
-            links: { repo: "https://github.com/ksathu07/AI-Fake-News-Credibility-Analyzer", demo: "https://fake-news-static.vercel.app" },
-          },
-          {
-            id: "indiaflow",
-            name: "IndiaFlow (Nexus-AI)",
-            tagline: "Patient-owned lifetime healthcare ecosystem",
-            year: "2026",
-            tech: ["TypeScript", "React 19", "Vite", "Tailwind CSS", "Firebase Firestore", "PWA"],
-            bullet: "Developed a 40-screen national healthcare intelligence prototype with consent-based records and AI orchestration.",
-            highlights: [],
-            links: { repo: "https://github.com/ksathu07/Nexus-ai-hackathon", demo: "https://nexus-ai-demo-eight.vercel.app" },
-          },
-        ],
-        experience: [],
-        matchScore: 68,
-        strongMatches: ["python"],
-        partialMatches: [],
-        missingMatches: ["aws"],
-      });
-      setAtsReport({
-        overallCompatibility: 85,
-        keywordCoverage: 72,
-        technicalMatch: 90,
-        projectRelevance: 84,
-        experienceMatch: 75,
-        educationMatch: 100,
-        strongMatches: ["python"],
-        missingRequirements: ["aws"],
-        disclaimer: "This is an AI-generated relevance estimate, not a guaranteed ATS pass.",
-      });
-      // Auto-advance to preview after short delay to show analysis
-      setTimeout(() => setStep("preview"), 800);
-    } catch (err) {
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Failed to analyze job description");
+      setMatchAnalysis(json.matchAnalysis);
+      setResumeContent(json.resumeContent);
+      setAtsReport(json.atsReport);
+      // keep evidenceGraph if needed: json.evidenceGraph
+      setTimeout(() => setStep("preview"), 400);
+    } catch (err: any) {
       console.error(err);
-      alert("Error processing job description. Please try again.");
+      setError(err.message || "Error processing job description.");
       setStep("job-input");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -158,15 +112,18 @@ export default function ResumeBuilderPage() {
             )}
             {step === "analysis" && (
               <div className="glass rounded-2xl p-6 sm:p-8">
+                {loading && <div className="text-zinc-400 animate-pulse mb-4">Analyzing your profile against the JD — extracting requirements, matching evidence, ranking projects...</div>}
+                {error && <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">{error}</div>}
                 <Suspense fallback={<div className="text-zinc-500">Analyzing...</div>}>
                   <AnalysisDashboard
-                    matchAnalysis={matchAnalysis}
+                    matchAnalysis={matchAnalysis || { strongMatches: [], partialMatches: [], missingMatches: [], overallScore: 0 }}
                     onBack={() => setStep("job-input")}
                   />
                 </Suspense>
                 <button
                   onClick={() => setStep("preview")}
-                  className="mt-6 w-full px-6 py-2.5 bg-gold-500 text-black font-medium rounded-full hover:bg-gold-400"
+                  disabled={!resumeContent}
+                  className="mt-6 w-full px-6 py-2.5 bg-gold-500 text-black font-medium rounded-full hover:bg-gold-400 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   View Resume Preview →
                 </button>
