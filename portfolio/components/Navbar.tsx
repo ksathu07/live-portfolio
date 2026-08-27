@@ -10,6 +10,7 @@ const baseLinks = [
   ["Achievements", "#achievements"],
   ["Timeline", "#experience"],
   ["Contact", "#contact"],
+  ["Resume", "#resume-builder"],
 ] as const;
 
 const links = videoPortfolio && videoPortfolio.items?.length > 0
