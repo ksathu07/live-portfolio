@@ -730,6 +730,20 @@
   ],
   "experience": [
     {
+      "organization": "SarlaYash Learning Solutions LLP",
+      "role": "Full Stack Domain Architect",
+      "type": "internship",
+      "startDate": "2025-11",
+      "endDate": "2026-06",
+      "present": false,
+      "bullets": [
+        "Completed an internship in the Full Stack Domain Architect domain — exposure to full-stack software development and solution architecture.",
+        "Worked across application design and integration: how components of a software system are designed and integrated into complete, scalable applications.",
+        "Demonstrated practical exposure to software architecture and full-stack development beyond academic coursework."
+      ],
+      "source": "personal/Internship Details/Internship description.docx + personal/Internship Certificates/SYM-2025-101101.pdf"
+    },
+    {
       "organization": "Adventist International School",
       "role": "Prefect",
       "type": "leadership",
@@ -791,20 +805,6 @@
         "1st place in 800m, 1500m and Long Jump; maximized point contributions for Branson House."
       ],
       "source": "personal/Haveloc CV/Haveloc-2nd Year CV.pdf"
-    },
-    {
-      "organization": "SarlaYash Learning Solutions LLP",
-      "role": "Full Stack Domain Architect",
-      "type": "internship",
-      "startDate": "2025-11",
-      "endDate": "2026-06",
-      "present": false,
-      "bullets": [
-        "Completed an internship in the Full Stack Domain Architect domain — exposure to full-stack software development and solution architecture.",
-        "Worked across application design and integration: how components of a software system are designed and integrated into complete, scalable applications.",
-        "Demonstrated practical exposure to software architecture and full-stack development beyond academic coursework."
-      ],
-      "source": "personal/Internship Details/Internship description.docx + personal/Internship Certificates/SYM-2025-101101.pdf"
     }
   ],
   "certifications": [

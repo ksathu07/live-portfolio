@@ -1,0 +1,47 @@
+{
+  "schema": "proposal/v1",
+  "date": "2026-08-29",
+  "topic": "Reorder experience section by importance",
+  "status": "pending",
+  "summary": "Reorder the 6 experience entries so the most important is first and least important is last. No content changes — order only.",
+  "actions": {
+    "experience.reorder": [
+      {
+        "role": "Full Stack Domain Architect",
+        "organization": "SarlaYash Learning Solutions LLP",
+        "rank": 1,
+        "reason": "Most career-relevant (software internship) and most recent — leads the section."
+      },
+      {
+        "role": "Prefect",
+        "organization": "Adventist International School",
+        "rank": 2,
+        "reason": "Strongest leadership: 3 years of governance, event coordination, mentorship."
+      },
+      {
+        "role": "School Cricket Captain",
+        "organization": "Adventist International School",
+        "rank": 3,
+        "reason": "Team leadership and strategy."
+      },
+      {
+        "role": "Video Editing Club — Member",
+        "organization": "SRM Ramapuram",
+        "rank": 4,
+        "reason": "Current activity, but member-level rather than leadership."
+      },
+      {
+        "role": "Peer Tutor — Junior Students",
+        "organization": "Adventist International School",
+        "rank": 5,
+        "reason": "Mentorship/teaching, no dates — lighter weight than the leadership roles."
+      },
+      {
+        "role": "Under-20 Track & Field Individual Champion",
+        "organization": "Adventist International School (Branson House)",
+        "rank": 6,
+        "reason": "Single athletic achievement — least career-relevant, closes the section."
+      }
+    ]
+  }
+}
