@@ -411,6 +411,33 @@ export async function POST(req: NextRequest) {
     const resumeContent = generateResumeContent(ssotProfile as any, matchAnalysis, resumeType);
     const atsReport = validateATS(resumeContent, matchAnalysis);
 
+    // Build HTML mirroring Sample resume template/Resume_Template_-1.pdf and persist per-job
+    let html = "";
+    try {
+      const { buildResumeHtml } = await import("@/lib/resumeHtml");
+      html = buildResumeHtml({
+        resumeContent: { ...resumeContent, jobMeta: { company: parsed.company || companyIn, role: parsed.role || roleIn } },
+        jobMeta: { company: parsed.company || companyIn || "Company", role: parsed.role || roleIn || "Role" },
+      });
+      // Persist to content/resumes/<Company>_<Role>_<timestamp>.html for history (local dev; on Vercel /tmp fallback)
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const safe = (s: string) => String(s || "Resume").replace(/[^a-z0-9]/gi, "_").slice(0, 30);
+      const fname = `${safe(parsed.company || companyIn)}_${safe(parsed.role || roleIn)}_${new Date().toISOString().slice(0, 10)}.html`;
+      const candidates = [
+        path.resolve(process.cwd(), "content", "resumes", fname),
+        path.resolve(process.cwd(), "portfolio", "content", "resumes", fname),
+        path.join("/tmp", fname),
+      ];
+      for (const p of candidates) {
+        try {
+          fs.mkdirSync(path.dirname(p), { recursive: true });
+          fs.writeFileSync(p, html, "utf8");
+          break;
+        } catch {}
+      }
+    } catch {}
+
     // evidence graph for "Why selected?" — map each selected project to the JD requirement that picked it
     const evidenceGraph = (resumeContent.projects || []).map((p: any) => ({
       projectId: p.id,
@@ -423,9 +450,10 @@ export async function POST(req: NextRequest) {
       success: true,
       parsed,
       matchAnalysis,
-      resumeContent,
+      resumeContent: { ...resumeContent, html, jobMeta: { company: parsed.company || companyIn, role: parsed.role || roleIn } },
       atsReport,
       evidenceGraph,
+      html,
       meta: { generatedAt: new Date().toISOString(), profileName: (ssotProfile as any).profile?.name, ssot: "content/profile.json" }
     });
   } catch (err: any) {
