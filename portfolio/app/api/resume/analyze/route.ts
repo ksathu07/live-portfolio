@@ -320,7 +320,8 @@ function selectProjects(profile: any, matchAnalysis: any, jobType: string) {
     return { ...proj, score: Math.max(score, 1), reasons: reasons.slice(0, 3) };
   });
   const sorted = [...scored].sort((a, b) => b.score - a.score || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (parseInt(b.year||"0")-parseInt(a.year||"0")));
-  return { allScored: scored, selected: sorted.slice(0, 4), count: Math.min(4, sorted.length) };
+  // ONE-PAGE: max 3 projects — most relevant only, dynamic per JD
+  return { allScored: scored, selected: sorted.slice(0, 3), count: Math.min(3, sorted.length) };
 }
 function escapeHtml(s: string) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function rewriteBullet(desc: string, jobType: string) {
@@ -344,7 +345,8 @@ function generateResumeContent(profile: any, matchAnalysis: any, jobType: string
   const projectTech = (profile.projects || []).flatMap((p: any) => (p.tech||[]).map((t:string)=>lc(t)));
   verifiedSkills.forEach((s:any)=> skillCounts[s.name] = (skillCounts[s.name]||0)+3);
   projectTech.forEach((t:string)=> skillCounts[t]=(skillCounts[t]||0)+2);
-  const selectedSkills = Object.entries(skillCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,18).map(([name])=>({ name, level: verifiedSkills.find((v:any)=>lc(v.name)===name)?.level || "learning" }));
+  // ONE-PAGE: max 12 most relevant skills, dynamic per JD
+  const selectedSkills = Object.entries(skillCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12).map(([name])=>({ name, level: verifiedSkills.find((v:any)=>lc(v.name)===name)?.level || "learning" }));
   const name = profile.profile?.name || "Candidate";
   const factStrings: string[] = [];
   if (profile.profile?.headline) factStrings.push(profile.profile.headline);

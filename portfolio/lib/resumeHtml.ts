@@ -69,37 +69,32 @@ export function buildResumeHtml(opts: {
     templateBuckets[1][1] = all.slice(4, 10);
   }
 
-  // Soft Skills — per template example: Communication & Teamwork etc. + Spoken Languages
+  // Soft Skills — per template example: Communication & Teamwork etc. + Spoken Languages — ONE-PAGE: max 5 most relevant
   const professionalSoft = (byCat.get("Professional") || []).map(clean);
   const spoken = (byCat.get("Spoken Languages") || []).map((s) => `${clean(s)}`);
   const softList = [...professionalSoft, ...spoken].filter(Boolean);
   const softFallback = ["Communication & Teamwork", "Problem Solving", "Time Management", "Adaptability"];
-  const softDisplay = softList.length ? softList : softFallback;
+  const softDisplay = (softList.length ? softList : softFallback).slice(0, 5);
 
   // Professional Experience — STUDENTS ONLY: internships, live projects, freelance, college projects
-  // DO NOT include school leadership roles (Prefect, Cricket Captain, Video Editing Club, Peer Tutor, Track Champion) from profile.experience
-  // Those are filtered out; only projects count here.
+  // ONE-PAGE RULE: only the 2-3 most relevant projects (ranked by job), each 3-4 bullets, use max space but stay on 1 page
+  // DO NOT include school leadership roles (Prefect, Cricket Captain, Video Editing Club, Peer Tutor, Track Champion)
   const expEntries: Array<{ org: string; range: string; role: string; bullets: string[]; impact: string[] }> = [];
-  for (const proj of (resumeContent?.projects || [])) {
+  // resumeContent.projects is already ranked by relevance — take top 3 max for one page
+  for (const proj of (resumeContent?.projects || []).slice(0, 3)) {
     const year = clean(proj.year || "");
     const tech: string[] = (proj.tech || []).map(clean).filter(Boolean);
-    // Build 5-10 responsible bullets from project description + tech — must be truthful, no invented metrics
     const baseDesc = clean(proj.bullet || proj.tagline || proj.description || "");
     const bullets: string[] = [];
     if (baseDesc) bullets.push(baseDesc);
-    // Add 4-5 more truthful bullets derived from verified highlights/tech
     if (tech.length) bullets.push(`Applied ${tech.slice(0, 3).join(", ")} in design, development and delivery`);
     bullets.push("Collaborated with peers/mentors to plan, execute and deliver project milestones");
-    bullets.push("Applied problem-solving and research to debug issues and improve code quality");
     if ((proj.highlights || []).length) {
-      for (const h of proj.highlights.slice(0, 2)) bullets.push(clean(h));
-    } else {
-      bullets.push("Shipped working prototype with documentation and demo link");
+      for (const h of proj.highlights.slice(0, 1)) bullets.push(clean(h));
     }
-    // Keep 5-6 bullets max for one-page
-    const slicedBullets = bullets.slice(0, 6).map(esc);
-    // Impact: only if highlights exist — never invent numbers
-    const impact = (proj.highlights || []).slice(0, 2).map(clean).map(esc);
+    // ONE-PAGE: 3-4 bullets max per project
+    const slicedBullets = bullets.slice(0, 4).map(esc);
+    const impact = (proj.highlights || []).slice(0, 1).map(clean).map(esc);
     expEntries.push({
       org: esc(clean(proj.name)),
       range: esc(year),
@@ -135,41 +130,41 @@ export function buildResumeHtml(opts: {
 <meta charset="utf-8" />
 <title>${name} — Resume — ${esc(clean(jobMeta.role))} at ${esc(clean(jobMeta.company))}</title>
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
+  @page { size: A4; margin: 10mm 12mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Calibri, "Calibri (Body)", "Segoe UI", Helvetica, Arial, sans-serif; color: #111111; background: #fff; font-size: 12pt; line-height: 1.35; -webkit-print-color-adjust: exact; }
-  .page { width: 210mm; min-height: auto; margin: 0 auto; padding: 12mm 15mm 10mm; background: #fff; }
+  body { font-family: Calibri, "Calibri (Body)", "Segoe UI", Helvetica, Arial, sans-serif; color: #111111; background: #fff; font-size: 12pt; line-height: 1.32; -webkit-print-color-adjust: exact; }
+  .page { width: 210mm; height: 277mm; margin: 0 auto; padding: 8mm 12mm 6mm; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+  .page-inner { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   /* Header */
-  h1 { font-family: Calibri, "Segoe UI", sans-serif; font-size: 15pt; font-weight: 700; text-align: center; letter-spacing: 0.15pt; margin: 0 0 3mm; color: #0f0f0f; }
-  .contact { text-align: center; font-size: 9.5pt; color: #222; line-height: 1.6; margin-bottom: 5mm; }
+  h1 { font-family: Calibri, "Segoe UI", sans-serif; font-size: 15pt; font-weight: 700; text-align: center; letter-spacing: 0.15pt; margin: 0 0 2mm; color: #0f0f0f; }
+  .contact { text-align: center; font-size: 9pt; color: #222; line-height: 1.5; margin-bottom: 3.5mm; }
   .contact a { color: #111; text-decoration: none; border-bottom: 0.5pt solid #bbb; }
-  /* Headings 13pt, uppercase, thin rule */
-  h2 { font-family: Calibri, "Segoe UI", sans-serif; font-size: 13pt; font-weight: 700; color: #0f0f0f; text-transform: uppercase; letter-spacing: 0.4pt; border-bottom: 1pt solid #0f0f0f; padding-bottom: 1.5mm; margin: 6mm 0 3mm; }
+  /* Headings 13pt, uppercase, thin rule — tightened for one page */
+  h2 { font-family: Calibri, "Segoe UI", sans-serif; font-size: 11.5pt; font-weight: 700; color: #0f0f0f; text-transform: uppercase; letter-spacing: 0.4pt; border-bottom: 1pt solid #0f0f0f; padding-bottom: 1mm; margin: 3.5mm 0 2mm; }
   h2:first-of-type { margin-top: 0; }
-  /* Content 12pt */
-  p.summary { font-size: 11.5pt; line-height: 1.45; text-align: justify; color: #1a1a1a; }
+  /* Content 12pt but compact for one page */
+  p.summary { font-size: 10.5pt; line-height: 1.38; text-align: justify; color: #1a1a1a; }
   /* Lists with ● as in template */
-  ul.template { list-style: none; margin: 1.5mm 0 0 3mm; padding: 0; }
-  ul.template li { position: relative; padding-left: 5mm; font-size: 11.5pt; line-height: 1.4; margin-bottom: 1.2mm; color: #1a1a1a; }
-  ul.template li::before { content: "●"; position: absolute; left: 0; top: 0; font-size: 7pt; line-height: 1.9; color: #111; }
+  ul.template { list-style: none; margin: 1mm 0 0 3mm; padding: 0; }
+  ul.template li { position: relative; padding-left: 4.5mm; font-size: 10pt; line-height: 1.32; margin-bottom: 0.9mm; color: #1a1a1a; }
+  ul.template li::before { content: "●"; position: absolute; left: 0; top: 0; font-size: 6pt; line-height: 1.95; color: #111; }
   /* Experience */
-  .exp { margin-bottom: 4mm; break-inside: avoid; page-break-inside: avoid; }
-  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; font-size: 11.5pt; margin-bottom: 1mm; break-after: avoid; page-break-after: avoid; }
+  .exp { margin-bottom: 2.5mm; break-inside: avoid; page-break-inside: avoid; }
+  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; font-size: 10.5pt; margin-bottom: 0.8mm; break-after: avoid; page-break-after: avoid; }
   .exp-head strong { font-weight: 700; color: #0f0f0f; }
-  .exp-head .range { font-size: 10pt; color: #444; white-space: nowrap; }
-  .role-line { font-size: 11pt; color: #222; margin-bottom: 1.5mm; break-after: avoid; page-break-after: avoid; }
+  .exp-head .range { font-size: 9pt; color: #444; white-space: nowrap; }
+  .role-line { font-size: 9.5pt; color: #222; margin-bottom: 1mm; break-after: avoid; page-break-after: avoid; }
   .role-line span { font-weight: 600; }
-  .edu { font-size: 11.5pt; margin-bottom: 2mm; line-height: 1.4; break-inside: avoid; page-break-inside: avoid; }
+  .edu { font-size: 10pt; margin-bottom: 1.5mm; line-height: 1.3; break-inside: avoid; page-break-inside: avoid; }
   .edu strong { font-weight: 700; }
-  .edu .muted { color: #444; font-size: 10.5pt; }
+  .edu .muted { color: #444; font-size: 9pt; }
   /* Page-break: never split a bullet/sentence or heading from its content */
   h2, ul.template, ul.template li, p.summary { break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
   h2 { break-after: avoid; page-break-after: avoid; }
-  @media print { body { background: #fff; } .page { margin: 0; padding: 10mm 12mm; } }
-</style>
+  @media print { body { background: #fff; } .page { margin: 0; padding: 8mm 10mm; height: auto; overflow: visible; } }
 </head>
 <body>
-<div class="page">
+<div class="page"><div class="page-inner">
   <h1>${name}</h1>
   <div class="contact">
     ${email ? `${email}` : ""}${phone ? ` &nbsp;|&nbsp; ${phone}` : ""}${loc ? ` &nbsp;|&nbsp; ${loc}` : ""}<br/>
@@ -207,13 +202,13 @@ export function buildResumeHtml(opts: {
   }
 
   <h2>Education</h2>
-  ${eduRows.map((e) => `<div class="edu"><strong>${e.degree}</strong> — ${e.inst} <span class="muted">${e.year}</span></div>`).join("")}
+  ${eduRows.slice(0, 2).map((e) => `<div class="edu"><strong>${e.degree}</strong> — ${e.inst} <span class="muted">${e.year}</span></div>`).join("")}
 
   <h2>Awards &amp; Accomplishments</h2>
   <ul class="template">
-    ${awards.slice(0, 7).map((a) => `<li>${a}</li>`).join("") || `<li>No awards listed — add to profile.json achievements/certifications</li>`}
+    ${awards.slice(0, 4).map((a) => `<li>${a}</li>`).join("") || `<li>No awards listed — add to profile.json achievements/certifications</li>`}
   </ul>
-</div>
+</div></div>
 </body>
 </html>`;
   return html;
