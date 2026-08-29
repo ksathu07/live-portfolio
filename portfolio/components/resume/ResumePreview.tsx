@@ -63,7 +63,7 @@ export default function ResumePreview({
     } catch (e) {
       console.error(e);
       // Fallback: download HTML that mirrors the PDF template — user can Print → Save as PDF
-      const html = buildResumeHtml({ resumeContent, jobMeta });
+      const html = fullHtml;
       const blob = new Blob([html], { type: "text/html" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -83,7 +83,12 @@ export default function ResumePreview({
     alert("Resume text copied to clipboard");
   };
 
-  const htmlPreview = buildResumeHtml({ resumeContent, jobMeta });
+  const fullHtml = buildResumeHtml({ resumeContent, jobMeta });
+  // Extract <style> and <body> for preview — full HTML doc can't be injected via dangerouslySetInnerHTML
+  const styleMatch = fullHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+  const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const styleContent = styleMatch ? styleMatch[1] : "";
+  const bodyContent = bodyMatch ? bodyMatch[1] : fullHtml;
 
   return (
     <div className="space-y-6">
@@ -98,16 +103,18 @@ export default function ResumePreview({
         Template mirrors your <code className="text-zinc-300">Sample resume template/Resume_Template_-1.pdf</code> — Calibri, 15pt name / 13pt headings / 12pt content, single-column ATS-clean. Every line is from <code className="text-gold-300">profile.json</code>, emphasis shifts per job — no fabrications.
       </p>
 
-      {/* Live preview — scaled down, but PDF source is full A4 */}
+      {/* Live preview — iframe correctly renders full HTML doc; hidden div is PDF source */}
       <div className="rounded-xl border border-white/10 overflow-hidden bg-zinc-900">
-        <div className="max-h-[520px] overflow-auto bg-white">
-          {/* Off-screen full A4 source for html2pdf — also used as preview via scale */}
-          <div
-            ref={pdfRef}
-            id="resume-pdf-source"
-            dangerouslySetInnerHTML={{ __html: htmlPreview }}
-            style={{ background: "#fff" }}
-          />
+        <iframe
+          srcDoc={fullHtml}
+          title="Resume Preview"
+          className="w-full h-[520px] bg-white"
+          style={{ border: "none" }}
+        />
+        {/* Hidden A4 source for html2pdf — correctly styled without full-doc wrapper */}
+        <div ref={pdfRef} id="resume-pdf-source" style={{ position: "absolute", left: "-9999px", top: "-9999px", background: "#fff", width: "210mm" }}>
+          <style>{styleContent}</style>
+          <div dangerouslySetInnerHTML={{ __html: bodyContent }} />
         </div>
       </div>
 

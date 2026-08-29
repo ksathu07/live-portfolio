@@ -29,6 +29,7 @@
   "excludeProjectNames": [
     "Agents",
     "SarlaYash",
+    "Claude Code",
     "node_modules",
     ".git"
   ],

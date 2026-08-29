@@ -11,6 +11,9 @@ portfolio/out/
 # CLARA data (regenerable / sensitive)
 content/snapshots/
 
+# Auto-sync run logs (regenerable)
+content/sync-logs/
+
 # Generated CVs
 content/cvs/
 

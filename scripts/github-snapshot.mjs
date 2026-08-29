@@ -1,8 +1,14 @@
 import { config, claraPaths, ensureDir, writeJson } from './lib.mjs'
 import { env } from 'node:process'
+import { spawnSync } from 'node:child_process'
 
 const GH = 'https://api.github.com'
-const token = env.GITHUB_TOKEN || null
+let token = env.GITHUB_TOKEN || null
+if (!token) {
+  // Fall back to the gh CLI's authenticated token (higher rate limit)
+  const gh = spawnSync('gh', ['auth', 'token'], { encoding: 'utf8' })
+  if (gh.status === 0 && gh.stdout.trim()) token = gh.stdout.trim()
+}
 const username = config.owner.github_username
 
 const headers = {
