@@ -22,7 +22,9 @@
     "Agents/linkedin-automation",
     "lifeOS",
     "Agents/Live-portfolio",
-    "song-guessing-game"
+    "song-guessing-game",
+    "AI Hack/private_ai_copilot",
+    "Open Learing UOM/Website"
   ],
   "excludeProjectNames": [
     "Agents",

@@ -69,8 +69,8 @@
         "organization": "SarlaYash Learning Solutions LLP",
         "role": "Full Stack Domain Architect",
         "type": "internship",
-        "startDate": null,
-        "endDate": null,
+        "startDate": "2025-11",
+        "endDate": "2026-06",
         "present": false,
         "bullets": [
           "Completed an internship in the Full Stack Domain Architect domain — exposure to full-stack software development and solution architecture.",
@@ -78,21 +78,21 @@
           "Demonstrated practical exposure to software architecture and full-stack development beyond academic coursework."
         ],
         "source": "personal/Internship Details/Internship description.docx + personal/Internship Certificates/SYM-2025-101101.pdf",
-        "note": "Dates not stated in the certificate or description docx — [unsure], please confirm start/end month."
+        "note": "Dates confirmed by owner: Nov 2025 – Jun 2026."
       }
     ],
     "certifications.add": [
       {
         "title": "Web Design for Beginners",
         "issuer": "University of Moratuwa (Open Learning Platform)",
-        "date": "2026-08",
+        "date": "2026-08-23",
         "year": "2026",
         "proof": {
           "id": "course_certificates_web_design",
           "kind": "document"
         },
         "source": "personal/Course Certificates/Web_Design_for_Beginners_E-Certificate.pdf",
-        "note": "Certificate is a scanned image (no text layer) — issuer and date inferred from the Python for Beginners cert pattern and the UOM Open Learning folder. [unsure]"
+        "note": "Awarded Sunday 23 August 2026 by the Open Learning Platform of University of Moratuwa (confirmed by owner)."
       }
     ],
     "proof.add": [
