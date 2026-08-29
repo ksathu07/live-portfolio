@@ -153,15 +153,18 @@ export function buildResumeHtml(opts: {
   ul.template li { position: relative; padding-left: 5mm; font-size: 11.5pt; line-height: 1.4; margin-bottom: 1.2mm; color: #1a1a1a; }
   ul.template li::before { content: "●"; position: absolute; left: 0; top: 0; font-size: 7pt; line-height: 1.9; color: #111; }
   /* Experience */
-  .exp { margin-bottom: 4mm; }
-  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; font-size: 11.5pt; margin-bottom: 1mm; }
+  .exp { margin-bottom: 4mm; break-inside: avoid; page-break-inside: avoid; }
+  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; font-size: 11.5pt; margin-bottom: 1mm; break-after: avoid; page-break-after: avoid; }
   .exp-head strong { font-weight: 700; color: #0f0f0f; }
   .exp-head .range { font-size: 10pt; color: #444; white-space: nowrap; }
-  .role-line { font-size: 11pt; color: #222; margin-bottom: 1.5mm; }
+  .role-line { font-size: 11pt; color: #222; margin-bottom: 1.5mm; break-after: avoid; page-break-after: avoid; }
   .role-line span { font-weight: 600; }
-  .edu { font-size: 11.5pt; margin-bottom: 2mm; line-height: 1.4; }
+  .edu { font-size: 11.5pt; margin-bottom: 2mm; line-height: 1.4; break-inside: avoid; page-break-inside: avoid; }
   .edu strong { font-weight: 700; }
   .edu .muted { color: #444; font-size: 10.5pt; }
+  /* Page-break: never split a bullet/sentence or heading from its content */
+  h2, ul.template, ul.template li, p.summary { break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
+  h2 { break-after: avoid; page-break-after: avoid; }
   @media print { body { background: #fff; } .page { margin: 0; padding: 10mm 12mm; } }
 </style>
 </head>

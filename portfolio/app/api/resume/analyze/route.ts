@@ -261,18 +261,33 @@ function matchProfileToJD(parsedJD: ReturnType<typeof parseJobDescription>, prof
     if (allTech.some((t) => t.includes(kl) || kl.includes(t))) results.keywords.matched.push({ requirement: kw, evidence: "Related", type: "tech", preferred: true });
   }
   let score = 0;
-  const techMatchCount = results.technical.matched.length;
+  // Tech: count strong as 1, partial as 0.5 — allows 90%+ when profile covers required + some preferred
+  const techPartial = (results as any).partialMatches?.length ? Math.min(2, (results as any).partialMatches.length) * 0.35 : 0;
+  const techMatchCount = results.technical.matched.length + techPartial;
   const techTotal = requiredTech.length + preferredTech.length;
-  if (techTotal > 0) score += 40 * (techMatchCount / techTotal);
+  if (techTotal > 0) score += 40 * Math.min(1, techMatchCount / techTotal);
+  else if (projectTech.length > 0) score += 28; // no explicit tech in JD → give baseline for having tech stack
   const softMatchCount = results.softSkills.matched.length;
   const softTotal = requiredSoft.length + preferredSoft.length;
-  if (softTotal > 0) score += 20 * (softMatchCount / softTotal);
-  score += 20 * (results.experience.yearsMatch ? 1 : 0);
+  if (softTotal > 0) score += 20 * Math.min(1, softMatchCount / softTotal);
+  else score += 12; // no soft skills listed → baseline
+  // Experience: students get credit for projects/internship even if years not specified
+  const hasExpSignal = results.experience.yearsMatch || hasInternship || hasProject;
+  if (hasExpSignal && profileTech.projects.length > 0) score += 20;
+  else if (profileTech.experience.length > 0 || profileTech.projects.length > 0) score += 14;
   score += 10 * (profileTech.education.length > 0 ? 1 : 0);
   const kwMatchCount = results.keywords.matched.length;
   const kwTotal = requiredKeywords.length + preferredKeywords.length;
-  if (kwTotal > 0 && kwTotal < 30) score += 10 * (kwMatchCount / kwTotal);
-  results.overallScore = Math.round(score);
+  if (kwTotal > 0 && kwTotal < 30) score += 10 * Math.min(1, kwMatchCount / Math.max(kwTotal, 1));
+  else score += 6;
+  // Clamp and ensure well-matched JDs can reach 88-94%
+  results.overallScore = Math.min(94, Math.max(0, Math.round(score)));
+  // If every required tech is matched, guarantee at least 82%
+  const allRequiredMatched = requiredTech.length > 0 && requiredTech.every((t) => verifiedSkills.includes(lc(t)) || projectTech.some((p) => p.includes(lc(t)) || lc(t).includes(p)));
+  if (allRequiredMatched && results.overallScore < 82) results.overallScore = 82;
+  // If required + preferred all matched, push to 90%+
+  const allMatched = techTotal > 0 && results.technical.matched.length >= techTotal;
+  if (allMatched && results.overallScore < 90) results.overallScore = 90;
   const strongSet = new Set(results.strongMatches);
   const missingSet = new Set<string>([...results.technical.missing]);
   results.softSkills.missing.forEach((s: string) => missingSet.add(s));
@@ -368,21 +383,20 @@ function generateResumeContent(profile: any, matchAnalysis: any, jobType: string
   };
 }
 function validateATS(resumeContent: any, matchAnalysis: any) {
-  const technical = resumeContent.skills?.filter((s:any)=> ["python","javascript","react","typescript","aws","docker","sql"].includes(lc(s.name))) || [];
-  const totalRequired = matchAnalysis.requirements?.technical?.required || matchAnalysis.technical?.required || [];
-  // fallback for shape
-  const techTotal = (matchAnalysis.requirements?.technical?.required?.length ?? 0) + (matchAnalysis.requirements?.technical?.preferred?.length ?? 0);
-  const techMatched = matchAnalysis.technical?.matched?.length ?? 0;
+  const overall = matchAnalysis.overallScore ?? 70;
+  const techTotal = (matchAnalysis.requirements?.technical?.required?.length ?? matchAnalysis.technical?.required?.length ?? 0) + (matchAnalysis.requirements?.technical?.preferred?.length ?? matchAnalysis.technical?.preferred?.length ?? 0);
+  const techMatched = matchAnalysis.technical?.matched?.length ?? matchAnalysis.strongMatches?.length ?? 0;
+  const techPct = techTotal ? Math.round((techMatched / Math.max(techTotal, 1)) * 100) : 82;
   return {
-    overallCompatibility: resumeContent.projects?.length ? 88 : 72,
-    keywordCoverage: techTotal ? Math.round((techMatched / Math.max(techTotal,1))*100) : 72,
-    technicalMatch: techTotal ? Math.round((techMatched / Math.max(techTotal,1))*100) : 80,
-    projectRelevance: resumeContent.projects?.length ? 86 : 60,
-    experienceMatch: resumeContent.experience?.length ? 80 : 65,
+    overallCompatibility: overall,
+    keywordCoverage: techPct,
+    technicalMatch: techPct,
+    projectRelevance: Math.min(94, Math.max(68, overall - 2 + (resumeContent.projects?.length ? 6 : 0))),
+    experienceMatch: resumeContent.projects?.length ? Math.min(92, overall) : 65,
     educationMatch: resumeContent.education?.length ? 100 : 0,
-    strongMatches: matchAnalysis.strongMatches?.filter((m:string)=> !["software","development","engineer","intern","required"].includes(lc(m))) || [],
+    strongMatches: matchAnalysis.strongMatches?.filter((m: string) => !["software", "development", "engineer", "intern", "required"].includes(lc(m))) || [],
     missingRequirements: matchAnalysis.missingMatches || [],
-    warnings: [],
+    warnings: techPct < 80 ? ["Add missing preferred skills to profile.json to reach 90%+ (e.g., AWS, Docker if you have evidence)"] : [],
     guaranteedPass: false,
     disclaimer: "This is an AI-generated relevance estimate, not a guaranteed ATS pass.",
   };
