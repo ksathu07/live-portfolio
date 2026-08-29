@@ -1,0 +1,193 @@
+{
+  "schema": "proposal/v1",
+  "date": "2026-08-29",
+  "topic": "Auto-sync: new projects in D:\\Projects + new personal info in D:\\Personal Info",
+  "status": "pending",
+  "summary": "Detected 3 new projects (Private AI Copilot, Future Sri Lanka 2050, INVESTIA pitch), a SarlaYash Full Stack Domain Architect internship, a Web Design for Beginners certificate, and 8 new proof documents/images. Two new repos were already pushed to GitHub per standing instruction.",
+  "actions": {
+    "projects.add": [
+      {
+        "id": "private-ai-copilot",
+        "name": "Private AI Copilot",
+        "tagline": "Local-first AI desktop assistant for Windows",
+        "description": "A local-first, real-time AI desktop assistant for Windows 10/11: floating overlay + full chat UI with markdown rendering, OCR screen understanding, Whisper audio transcription, automatic question detection, and all AI processing running locally via Ollama. Privacy-first by design — no data leaves the device.",
+        "tech": ["Python", "PySide6", "Ollama", "OCR", "Whisper"],
+        "year": "2026",
+        "status": "in-development",
+        "links": {
+          "repo": "https://github.com/ksathu07/private-ai-copilot",
+          "demo": null,
+          "video": null
+        },
+        "highlights": [
+          "Floating overlay + full chat interface with markdown and code blocks",
+          "OCR screen understanding and Whisper audio transcription",
+          "100% local AI via Ollama — privacy-first, no cloud APIs"
+        ],
+        "source": "local AI Hack/private_ai_copilot folder + github.json",
+        "featured": true
+      },
+      {
+        "id": "future-sri-lanka-2050",
+        "name": "Future Sri Lanka 2050",
+        "tagline": "Cinematic vision website — smart cities, green energy, future transport",
+        "description": "A cinematic vision website of Sri Lanka in 2050 — smart cities, green energy, future transport, AI and wildlife conservation. Built as a University of Moratuwa Open Learning web design project with scroll progress, immersive sections and custom assets.",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "year": "2026",
+        "status": "complete",
+        "links": {
+          "repo": "https://github.com/ksathu07/future-sri-lanka-2050",
+          "demo": null,
+          "video": null
+        },
+        "highlights": [],
+        "source": "local Open Learing UOM/Website folder + github.json"
+      },
+      {
+        "id": "investia",
+        "name": "INVESTIA — People Investing in People",
+        "tagline": "AI-powered infrastructure for investing in human potential",
+        "description": "INVESTIA: an AI-powered platform for investing in human potential — the investment itself is PEOPLE → INVESTMENT → GROWTH. A Human Potential Engine surfaces evidence (AI Twin, projects, skills, learning velocity, mentor feedback, verified activity) so belief becomes measurable, with milestone payouts, oversight and shared upside. Pitch deck built with the team: Sathursan Kamalanathan, Jewel George, Salman Sathick.",
+        "tech": [],
+        "year": "2026",
+        "status": null,
+        "links": {
+          "repo": null,
+          "demo": null,
+          "video": null
+        },
+        "highlights": [
+          "Human Potential Engine: Potential Intelligence, Growth Signals, Execution Readiness, Risk Indicators",
+          "AI Twin — a living representation that evolves with verified evidence",
+          "Team pitch deck (INVESTIA.pptx) — deck only, no code repo yet"
+        ],
+        "source": "local INVESTIA/INVESTIA.pptx"
+      }
+    ],
+    "experience.add": [
+      {
+        "organization": "SarlaYash Learning Solutions LLP",
+        "role": "Full Stack Domain Architect",
+        "type": "internship",
+        "startDate": null,
+        "endDate": null,
+        "present": false,
+        "bullets": [
+          "Completed an internship in the Full Stack Domain Architect domain — exposure to full-stack software development and solution architecture.",
+          "Worked across application design and integration: how components of a software system are designed and integrated into complete, scalable applications.",
+          "Demonstrated practical exposure to software architecture and full-stack development beyond academic coursework."
+        ],
+        "source": "personal/Internship Details/Internship description.docx + personal/Internship Certificates/SYM-2025-101101.pdf",
+        "note": "Dates not stated in the certificate or description docx — [unsure], please confirm start/end month."
+      }
+    ],
+    "certifications.add": [
+      {
+        "title": "Web Design for Beginners",
+        "issuer": "University of Moratuwa (Open Learning Platform)",
+        "date": "2026-08",
+        "year": "2026",
+        "proof": {
+          "id": "course_certificates_web_design",
+          "kind": "document"
+        },
+        "source": "personal/Course Certificates/Web_Design_for_Beginners_E-Certificate.pdf",
+        "note": "Certificate is a scanned image (no text layer) — issuer and date inferred from the Python for Beginners cert pattern and the UOM Open Learning folder. [unsure]"
+      }
+    ],
+    "proof.add": [
+      {
+        "id": "internship_certificate_sym_2025_101101",
+        "kind": "document",
+        "path": "Internship Certificates/SYM-2025-101101.pdf",
+        "source": "personal/Internship Certificates",
+        "label": "SarlaYash Full Stack Domain Architect internship certificate"
+      },
+      {
+        "id": "competition_certificates_ai_auction",
+        "kind": "document",
+        "path": "Competion Certificates/AI auction.pdf",
+        "source": "personal/Competion Certificates",
+        "label": "KALLOS 2026 AI Auction certificate"
+      },
+      {
+        "id": "award_certificates_further_maths",
+        "kind": "document",
+        "path": "Award certificates/Further maths.pdf",
+        "source": "personal/Award certificates",
+        "label": "Outstanding Performance in Further Mathematics certificate"
+      },
+      {
+        "id": "award_certificates_mathematics",
+        "kind": "document",
+        "path": "Award certificates/Mathematics.pdf",
+        "source": "personal/Award certificates",
+        "label": "Outstanding Performance in Mathematics certificate"
+      },
+      {
+        "id": "award_certificates_physics",
+        "kind": "document",
+        "path": "Award certificates/Physics.pdf",
+        "source": "personal/Award certificates",
+        "label": "Outstanding Performance in Physics certificate"
+      },
+      {
+        "id": "award_certificates_pure_u3",
+        "kind": "document",
+        "path": "Award certificates/pure U3.pdf",
+        "source": "personal/Award certificates",
+        "label": "Top Achiever Pure Mathematics U3 certificate"
+      },
+      {
+        "id": "course_certificates_web_design",
+        "kind": "document",
+        "path": "Course Certificates/Web_Design_for_Beginners_E-Certificate.pdf",
+        "source": "personal/Course Certificates",
+        "label": "Web Design for Beginners E-Certificate"
+      },
+      {
+        "id": "course_certificates_chess_profile",
+        "kind": "image",
+        "path": "Course Certificates/Chess_Profile.png",
+        "source": "personal/Course Certificates",
+        "label": "Chess profile (FIDE)"
+      }
+    ],
+    "profile.facts.update": {
+      "label": "GitHub public repos",
+      "value": "31",
+      "note": "29 → 31 after pushing private-ai-copilot and future-sri-lanka-2050."
+    },
+    "skills.update": {
+      "category": "Frameworks & Tools",
+      "add": [
+        { "name": "PySide6", "level": "learning" },
+        { "name": "Ollama", "level": "learning" }
+      ],
+      "dedupe": ["Firebase", "Firebase Firestore", "PWA"],
+      "note": "Adds skills used by Private AI Copilot; removes the duplicated Firebase/Firestore/PWA entries in the current profile."
+    },
+    "meta.update": {
+      "lastIngestedAt": "2026-08-29",
+      "sourceFilesAdd": [
+        "projects/ai_hack_private_ai_copilot.json",
+        "projects/open_learing_uom_website.json",
+        "personal/index.json",
+        "https://github.com/ksathu07/private-ai-copilot",
+        "https://github.com/ksathu07/future-sri-lanka-2050"
+      ],
+      "subfoldersAdd": [
+        { "name": "Competion Certificates", "path": "D:\\Personal Info\\Competion Certificates", "fileCount": 1, "mediaCount": 0, "linksCount": 0 },
+        { "name": "Internship Certificates", "path": "D:\\Personal Info\\Internship Certificates", "fileCount": 1, "mediaCount": 0, "linksCount": 0 },
+        { "name": "Internship Details", "path": "D:\\Personal Info\\Internship Details", "fileCount": 1, "mediaCount": 0, "linksCount": 0 }
+      ]
+    },
+    "config.update": {
+      "projectDirectoriesAdd": [
+        "AI Hack/private_ai_copilot",
+        "Open Learing UOM/Website"
+      ],
+      "note": "Keeps future snapshots aware of the two new project folders."
+    }
+  }
+}

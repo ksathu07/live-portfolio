@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "matchAnalysis": {
+    "technical": {
+      "matched": [
+        {
+          "requirement": "python",
+          "evidence": "Explicit skill in profile",
+          "type": "skill"
+        }
+      ],
+      "missing": [],
+      "partial": []
+    },
+    "softSkills": {
+      "matched": [],
+      "missing": [],
+      "partial": []
+    },
+    "experience": {
+      "yearsMatch": false,
+      "missing": [],
+      "partial": []
+    },
+    "education": {
+      "matched": [],
+      "missing": [],
+      "partial": []
+    },
+    "keywords": {
+      "matched": [
+        {
+          "requirement": "Python",
+          "evidence": "Related to tech stack",
+          "type": "tech"
+        },
+        {
+          "requirement": "Services",
+          "evidence": "Related to tech stack",
+          "type": "tech",
+          "preferred": true
+        }
+      ],
+      "missing": [],
+      "partial": []
+    },
+    "overallScore": 32,
+    "strongMatches": [
+      "python",
+      "internship experience"
+    ],
+    "partialMatches": [
+      "typescript",
+      "react 19",
+      "vite",
+      "tailwind css",
+      "express",
+      "firebase firestore",
+      "pwa",
+      "scikit-learn",
+      "roberta",
+      "streamlit",
+      "flask",
+      "sqlite",
+      "html",
+      "javascript",
+      "css",
+      "google apps script",
+      "api integration",
+      "desktop tools",
+      "fastapi",
+      "sqlalchemy",
+      "playwright",
+      "docker",
+      "redis",
+      "ollama",
+      "flutter",
+      "dart",
+      "json ontologies",
+      "nx",
+      "react",
+      "openapi",
+      "next.js",
+      "node.js"
+    ],
+    "missingMatches": []
+  },
+  "parsedAt": "2026-08-27T07:41:48.956Z"
+}
