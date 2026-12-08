@@ -1057,6 +1057,13 @@
       "path": "myself/10th Proof Written Document.jpg",
       "source": "personal/myself",
       "label": "10th Proof Written Document.jpg"
+    },
+    "course_certificates_python_programming_e_certificate": {
+      "id": "course_certificates_python_programming_e_certificate",
+      "kind": "document",
+      "path": "Course Certificates/Python_Programming_E-Certificate.pdf",
+      "source": "personal/Course Certificates",
+      "label": "Python Programming E-Certificate"
     }
   },
   "meta": {
