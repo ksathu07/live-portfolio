@@ -302,6 +302,74 @@
   ],
   "projects": [
     {
+      "id": "cv",
+      "name": "CV",
+      "tagline": null,
+      "description": "cv — new project",
+      "tech": ["Python"],
+      "year": "2026",
+      "status": "complete",
+      "links": {
+        "repo": "https://github.com/ksathu07/cv",
+        "demo": null,
+        "video": null
+      },
+      "highlights": [],
+      "source": "github.json",
+      "featured": false
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "tagline": null,
+      "description": "frontend — new project",
+      "tech": ["TypeScript"],
+      "year": "2026",
+      "status": "in-development",
+      "links": {
+        "repo": "https://github.com/ksathu07/frontend",
+        "demo": null,
+        "video": null
+      },
+      "highlights": [],
+      "source": "github.json",
+      "featured": false
+    },
+    {
+      "id": "src",
+      "name": "Src",
+      "tagline": null,
+      "description": "src — new project",
+      "tech": ["C"],
+      "year": "2026",
+      "status": "in-development",
+      "links": {
+        "repo": "https://github.com/ksathu07/src",
+        "demo": null,
+        "video": null
+      },
+      "highlights": [],
+      "source": "github.json",
+      "featured": false
+    },
+    {
+      "id": "tests",
+      "name": "Tests",
+      "tagline": null,
+      "description": "tests — new project",
+      "tech": ["Shell"],
+      "year": "2026",
+      "status": "in-development",
+      "links": {
+        "repo": "https://github.com/ksathu07/tests",
+        "demo": null,
+        "video": null
+      },
+      "highlights": [],
+      "source": "github.json",
+      "featured": false
+    },
+    {
       "id": "indiaflow",
       "name": "IndiaFlow (Nexus-AI)",
       "tagline": "Patient-owned lifetime healthcare ecosystem",
