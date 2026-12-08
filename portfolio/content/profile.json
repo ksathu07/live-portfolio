@@ -41,7 +41,7 @@
       },
       {
         "label": "GitHub public repos",
-        "value": "31"
+        "value": "36"
       },
       {
         "label": "Based in",
@@ -306,7 +306,9 @@
       "name": "CV",
       "tagline": null,
       "description": "cv — new project",
-      "tech": ["Python"],
+      "tech": [
+        "Python"
+      ],
       "year": "2026",
       "status": "complete",
       "links": {
@@ -323,7 +325,9 @@
       "name": "Frontend",
       "tagline": null,
       "description": "frontend — new project",
-      "tech": ["TypeScript"],
+      "tech": [
+        "TypeScript"
+      ],
       "year": "2026",
       "status": "in-development",
       "links": {
@@ -340,7 +344,9 @@
       "name": "Src",
       "tagline": null,
       "description": "src — new project",
-      "tech": ["C"],
+      "tech": [
+        "C"
+      ],
       "year": "2026",
       "status": "in-development",
       "links": {
@@ -357,7 +363,9 @@
       "name": "Tests",
       "tagline": null,
       "description": "tests — new project",
-      "tech": ["Shell"],
+      "tech": [
+        "Shell"
+      ],
       "year": "2026",
       "status": "in-development",
       "links": {
@@ -897,6 +905,17 @@
         "kind": "document"
       },
       "source": "personal/Course Certificates/Web_Design_for_Beginners_E-Certificate.pdf"
+    },
+    {
+      "title": "Python Programming",
+      "issuer": "University of Moratuwa (Open Learning Platform)",
+      "date": "2026-08",
+      "year": "2026",
+      "proof": {
+        "id": "course_certificates_python_programming_e_certificate",
+        "kind": "document"
+      },
+      "source": "personal/Course Certificates"
     }
   ],
   "videoPortfolio": {
@@ -1031,6 +1050,13 @@
       "path": "Course Certificates/Chess_Profile.png",
       "source": "personal/Course Certificates",
       "label": "Chess profile (FIDE)"
+    },
+    "myself_10th_proof_written_document": {
+      "id": "myself_10th_proof_written_document",
+      "kind": "image",
+      "path": "myself/10th Proof Written Document.jpg",
+      "source": "personal/myself",
+      "label": "10th Proof Written Document.jpg"
     }
   },
   "meta": {

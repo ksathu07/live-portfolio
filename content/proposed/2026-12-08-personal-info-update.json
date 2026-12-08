@@ -1,0 +1,32 @@
+{
+  "schema": "proposal/v1",
+  "date": "2026-12-08",
+  "topic": "CLARA: Add personal info to profile - proof, certs, and facts update",
+  "status": "pending",
+  "summary": "Add missing personal information: update GitHub repos count, add 10th proof document, and add Python Programming certification",
+  "actions": {
+    "profile.facts.update": {
+      "label": "GitHub public repos",
+      "value": "36",
+      "note": "auto-sync: 31 -> 36 after GitHub re-sync"
+    },
+    "proof.add": {
+      "id": "myself_10th_proof_written_document",
+      "kind": "image",
+      "path": "myself/10th Proof Written Document.jpg",
+      "source": "personal/myself",
+      "label": "10th Proof Written Document.jpg"
+    },
+    "certifications.add": {
+      "title": "Python Programming",
+      "issuer": "University of Moratuwa (Open Learning Platform)",
+      "date": "2026-08",
+      "year": "2026",
+      "proof": {
+        "id": "course_certificates_python_programming_e_certificate",
+        "kind": "document"
+      },
+      "source": "personal/Course Certificates"
+    }
+  }
+}

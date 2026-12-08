@@ -1,0 +1,23 @@
+{
+  "schema": "proposal/v1",
+  "date": "2026-12-08",
+  "topic": "Auto-sync (shortcut) — draft for CLARA curation",
+  "status": "pending",
+  "summary": "Auto-detected by sync-my-data shortcut. 0 new project(s) pushed to GitHub. Draft actions need CLARA curation before approval.",
+  "actions": {
+    "proof.add": [
+      {
+        "id": "myself_10th_proof_written_document",
+        "kind": "image",
+        "path": "10th Proof Written Document.jpg",
+        "source": "personal/myself",
+        "label": "10th Proof Written Document.jpg"
+      }
+    ],
+    "profile.facts.update": {
+      "label": "GitHub public repos",
+      "value": "36",
+      "note": "auto-sync: 31 -> 36"
+    }
+  }
+}
