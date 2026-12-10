@@ -378,6 +378,26 @@
       "featured": false
     },
     {
+      "id": "investia",
+      "name": "INVESTIA — People Investing in People",
+      "tagline": "AI-powered infrastructure for investing in human potential",
+      "description": "INVESTIA: an AI-powered platform for investing in human potential — the investment itself is PEOPLE → INVESTMENT → GROWTH. A Human Potential Engine surfaces evidence (AI Twin, projects, skills, learning velocity, mentor feedback, verified activity) so belief becomes measurable, with milestone payouts, oversight and shared upside. Pitch deck built with the team: Sathursan Kamalanathan, Jewel George, Salman Sathick.",
+      "tech": [],
+      "year": "2026",
+      "status": null,
+      "links": {
+        "repo": null,
+        "demo": null,
+        "video": null
+      },
+      "highlights": [
+        "Human Potential Engine: Potential Intelligence, Growth Signals, Execution Readiness, Risk Indicators",
+        "AI Twin — a living representation that evolves with verified evidence",
+        "Team pitch deck (INVESTIA.pptx) — deck only, no code repo yet"
+      ],
+      "source": "local INVESTIA/INVESTIA.pptx"
+    },
+    {
       "id": "indiaflow",
       "name": "IndiaFlow (Nexus-AI)",
       "tagline": "Patient-owned lifetime healthcare ecosystem",
@@ -550,34 +570,6 @@
       "source": "github.json"
     },
     {
-      "id": "linkedin-automation",
-      "name": "LinkedIn Automation Suite",
-      "tagline": "Official-API LinkedIn posting with scheduling & AI content",
-      "description": "Python automation suite: OAuth integration with LinkedIn's official API (org-page posting, scheduling, analytics), a Playwright browser bot for human-like engagement, and a local-LLM/Ollama content generator. Ships with Docker Compose, PostgreSQL and Redis.",
-      "tech": [
-        "Python",
-        "FastAPI",
-        "SQLAlchemy",
-        "Playwright",
-        "Docker",
-        "Redis",
-        "Ollama"
-      ],
-      "year": "2026",
-      "status": "in-development",
-      "links": {
-        "repo": "https://github.com/ksathu07/linkedin-automation",
-        "demo": "https://linkedin-demo-static.vercel.app",
-        "video": null
-      },
-      "highlights": [
-        "Schedules posts via cron (APScheduler)",
-        "Dockerized full stack (app + bot + generator)"
-      ],
-      "source": "projects/agents_linkedin-automation.json",
-      "featured": true
-    },
-    {
       "id": "lifeos",
       "name": "lifeOS — Career Twin",
       "tagline": "Flutter career-twin app with growth predictions",
@@ -713,26 +705,6 @@
       },
       "highlights": [],
       "source": "local Open Learing UOM/Website folder + github.json"
-    },
-    {
-      "id": "investia",
-      "name": "INVESTIA — People Investing in People",
-      "tagline": "AI-powered infrastructure for investing in human potential",
-      "description": "INVESTIA: an AI-powered platform for investing in human potential — the investment itself is PEOPLE → INVESTMENT → GROWTH. A Human Potential Engine surfaces evidence (AI Twin, projects, skills, learning velocity, mentor feedback, verified activity) so belief becomes measurable, with milestone payouts, oversight and shared upside. Pitch deck built with the team: Sathursan Kamalanathan, Jewel George, Salman Sathick.",
-      "tech": [],
-      "year": "2026",
-      "status": null,
-      "links": {
-        "repo": null,
-        "demo": null,
-        "video": null
-      },
-      "highlights": [
-        "Human Potential Engine: Potential Intelligence, Growth Signals, Execution Readiness, Risk Indicators",
-        "AI Twin — a living representation that evolves with verified evidence",
-        "Team pitch deck (INVESTIA.pptx) — deck only, no code repo yet"
-      ],
-      "source": "local INVESTIA/INVESTIA.pptx"
     }
   ],
   "achievements": [
