@@ -705,6 +705,14 @@
       },
       "highlights": [],
       "source": "local Open Learing UOM/Website folder + github.json"
+    },
+    {
+      "id": "linkedin-automation",
+      "name": "LinkedIn Automation Suite",
+      "tagline": "Official-API",
+      "year": "2026",
+      "status": "in-development",
+      "description": "Python automation suite: OAuth integration with LinkedIn's official API (org-page posting, scheduling, analytics), a Playwright browser bot for human-like engagement, and a local-LLM/Ollama content generator. Ships with Docker Compose, PostgreSQL and Redis."
     }
   ],
   "achievements": [
